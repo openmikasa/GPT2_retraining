@@ -1,0 +1,49 @@
+# Global training hyperparameters
+
+# Hardware settings
+device:
+  type: "mps"  # Apple Metal
+  mixed_precision: true
+  compile: true  # Use MLX compilation
+
+# Logging
+logging:
+  wandb: false  # Set to true to enable W&B
+  project: "llm-rl-training"
+  run_name: null  # Auto-generated if null
+  log_dir: "logs"
+
+# Reproducibility
+seed: 42
+
+# Common optimizer settings
+optimizer:
+  type: "adamw"
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1e-8
+
+# Learning rate schedule
+lr_schedule:
+  type: "cosine"  # cosine, linear, constant
+  warmup_type: "linear"
+
+# Checkpointing
+checkpoint:
+  save_best: true
+  save_last: true
+  max_checkpoints: 5  # Keep only last N checkpoints
+
+# Evaluation
+evaluation:
+  temperature: 0.7
+  top_k: 50
+  top_p: 0.9
+  max_tokens: 512
+  num_samples: 100  # Number of samples for evaluation
+
+# Early stopping
+early_stopping:
+  enabled: false
+  patience: 5
+  min_delta: 0.001

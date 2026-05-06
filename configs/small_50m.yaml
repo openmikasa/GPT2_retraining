@@ -1,0 +1,50 @@
+# Small 50M parameter model configuration
+# For learning the training pipeline from scratch
+
+model:
+  n_layers: 6
+  n_heads: 6
+  n_embd: 384
+  block_size: 512
+  vocab_size: 50257  # GPT-2 tokenizer
+  dropout: 0.1
+  bias: true
+
+training:
+  # Batch settings
+  batch_size: 32
+  gradient_accumulation_steps: 4
+  effective_batch_size: 128  # batch_size * gradient_accumulation_steps
+
+  # Learning rate
+  learning_rate: 0.0006  # 6e-4
+  min_learning_rate: 0.00006  # 6e-5
+  warmup_iters: 200
+  lr_decay_iters: 1800
+
+  # Training duration (~10 hours at ~20s/iter)
+  max_iters: 1800
+  eval_interval: 200
+  eval_iters: 50
+  log_interval: 10
+
+  # Optimization
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+
+  # Checkpointing
+  checkpoint_interval: 400  # ~2.2 hours at 20s/iter
+  checkpoint_time_interval: 7200  # Backup: save every 2 hours regardless
+  checkpoint_dir: "checkpoints/small_50m"
+
+data:
+  # OpenWebText subset
+  dataset: "openwebtext"
+  num_samples: 100000  # 100K samples for quick training
+  max_seq_length: 512
+
+  # Data paths
+  train_path: "data/pretrain/train.bin"
+  val_path: "data/pretrain/val.bin"

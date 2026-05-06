@@ -1,0 +1,76 @@
+# GPT-2 124M parameter model configuration
+# For SFT and RL training
+
+model:
+  n_layers: 12
+  n_heads: 12
+  n_embd: 768
+  block_size: 1024
+  vocab_size: 50257
+  dropout: 0.1
+  bias: true
+
+  # Pre-trained model
+  pretrained: "gpt2"
+
+sft:
+  # Batch settings
+  batch_size: 8
+  gradient_accumulation_steps: 4
+  effective_batch_size: 32
+
+  # Learning rate (lower for fine-tuning)
+  learning_rate: 1e-5
+  min_learning_rate: 1e-6
+  warmup_ratio: 0.1
+
+  # Training duration
+  num_epochs: 3
+  eval_interval: 100
+  log_interval: 10
+
+  # Optimization
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+  grad_clip: 1.0
+
+  # Data
+  max_seq_length: 1024
+  data_path: "data/sft/train.jsonl"
+  val_path: "data/sft/val.jsonl"
+
+  # Checkpointing
+  checkpoint_dir: "checkpoints/sft"
+
+rl:
+  # GRPO settings (from DeepSeek-R1)
+  learning_rate: 3e-6
+  kl_coefficient: 0.001
+  clip_epsilon: 0.2
+
+  # Sampling
+  samples_per_question: 8    # G in GRPO
+  temperature: 1.0
+  max_response_length: 512
+
+  # Batch settings
+  batch_size: 16
+  gradient_accumulation_steps: 2
+
+  # Training duration
+  total_steps: 2000
+  eval_interval: 100
+  log_interval: 10
+
+  # Reward weights
+  accuracy_weight: 1.0
+  format_weight: 0.1
+
+  # Data
+  data_path: "data/rl/train.jsonl"
+  val_path: "data/rl/val.jsonl"
+
+  # Checkpointing
+  checkpoint_dir: "checkpoints/rl"
+  ref_model_path: "checkpoints/sft/best.npz"
